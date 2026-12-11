@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Filter and search your entries, see totals by category and compare months.">
+  <meta name="theme-color" content="#003D2D">
+  <title>Summary | Personal Budget Planner</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="summary">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header and navigation (same on every page) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/images/logo.svg" alt="" width="36" height="36">
+        <span class="brand-name">Budget Planner</span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a class="nav-link" href="index.html">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l3.5-4.5"/><path d="M3 19.5h18"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="entry.html">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>Budget entry</span>
+        </a>
+        <a class="nav-link" href="summary.html" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20v-9M12 20V5M19 20v-6"/></svg>
+          <span>Summary</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <div class="page-head">
+      <div>
+        <h1>Summary</h1>
+        <p class="page-intro">Filter your entries, see totals by category and compare months.</p>
+      </div>
+      <button type="button" class="button button-secondary" id="exportCsv">Export CSV</button>
+    </div>
+
+    <!-- Feature: filter and search -->
+    <section class="panel filter-panel" aria-label="Filters">
+      <form id="filterForm" class="filter-grid" role="search">
+        <div class="field">
+          <label class="field-label" for="filterMonth">Month</label>
+          <select id="filterMonth" name="month"></select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="filterType">Type</label>
+          <select id="filterType" name="type">
+            <option value="all">Income and expenses</option>
+            <option value="expense">Expenses only</option>
+            <option value="income">Income only</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="filterCategory">Category</label>
+          <select id="filterCategory" name="category"></select>
+        </div>
+        <div class="field field-search">
+          <label class="field-label" for="searchText">Search</label>
+          <input type="search" id="searchText" name="search" placeholder="Description or note" autocomplete="off">
+        </div>
+        <button type="reset" class="button button-ghost filter-reset">Clear filters</button>
+      </form>
+    </section>
+
+    <!-- Totals of the filtered entries -->
+    <section class="stat-strip" aria-label="Totals for the entries shown">
+      <div class="stat">
+        <p class="stat-label">Entries shown</p>
+        <p class="stat-value" id="totalCount">0</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Income</p>
+        <p class="stat-value" id="totalIncome">৳0</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Expenses</p>
+        <p class="stat-value" id="totalExpense">৳0</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Net (income minus expenses)</p>
+        <p class="stat-value" id="totalNet">৳0</p>
+      </div>
+    </section>
+
+    <p class="budget-note" id="budgetNote" hidden></p>
+
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="breakdownTitle">
+        <div class="panel-head">
+          <h2 id="breakdownTitle">Expenses by category</h2>
+        </div>
+        <ul class="category-bars" id="categoryBreakdown"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="historyTitle">
+        <div class="panel-head">
+          <h2 id="historyTitle">Budget and spending by month</h2>
+        </div>
+        <div class="chart-legend" aria-hidden="true">
+          <span><i class="legend-swatch legend-budget"></i>Budget</span>
+          <span><i class="legend-swatch legend-spent"></i>Spent</span>
+          <span><i class="legend-swatch legend-over"></i>Over budget</span>
+        </div>
+        <ol class="month-bars" id="monthHistory"></ol>
+      </section>
+    </div>
+
+    <!-- All matching entries, with delete buttons -->
+    <section class="panel ledger-panel" aria-labelledby="ledgerTitle">
+      <div class="panel-head">
+        <h2 id="ledgerTitle">Entries</h2>
+        <span class="panel-count" id="ledgerCount"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger" id="ledgerTable">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Description</th>
+              <th scope="col">Category</th>
+              <th scope="col" class="num">Amount</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="3">Net total</th>
+              <td class="num ledger-total" id="ledgerTotal">৳0</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="empty-state" id="emptyState" hidden>
+        <img src="assets/images/empty-ledger.svg" alt="" width="148" height="112">
+        <p class="empty-title">No entries match these filters</p>
+        <p class="empty-text">Try another month or category, or clear the search.</p>
+        <button type="button" class="button button-secondary" id="emptyClearFilters">Clear filters</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (same on every page) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Entries are saved in this browser with Local Storage. Nothing is sent to a server.</p>
+      <div class="footer-actions">
+        <button type="button" class="link-button" id="loadSampleData">Load sample data</button>
+        <button type="button" class="link-button link-danger" id="clearData">Clear all data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Confirmation dialog, used before deleting or resetting data -->
+  <dialog class="dialog" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <form method="dialog">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p id="confirmMessage"></p>
+      <div class="dialog-actions">
+        <button type="submit" class="button button-ghost" value="cancel">Cancel</button>
+        <button type="submit" class="button button-danger" value="confirm" id="confirmButton">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/budget.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/summary.js"></script>
+</body>
+</html>

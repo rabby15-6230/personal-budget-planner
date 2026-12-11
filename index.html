@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="See how much of your monthly budget is left, what you spent it on and your latest entries.">
+  <meta name="theme-color" content="#003D2D">
+  <title>Dashboard | Personal Budget Planner</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header and navigation (same on every page) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/images/logo.svg" alt="" width="36" height="36">
+        <span class="brand-name">Budget Planner</span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a class="nav-link" href="index.html" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l3.5-4.5"/><path d="M3 19.5h18"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="entry.html">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>Budget entry</span>
+        </a>
+        <a class="nav-link" href="summary.html">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20v-9M12 20V5M19 20v-6"/></svg>
+          <span>Summary</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <div class="page-head">
+      <h1>Dashboard</h1>
+      <div class="page-actions">
+        <div class="month-switcher" role="group" aria-label="Choose month">
+          <button type="button" class="icon-button" id="prevMonth" aria-label="Previous month">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <p class="month-switcher-label" id="monthLabel" aria-live="polite">This month</p>
+          <button type="button" class="icon-button" id="nextMonth" aria-label="Next month">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <a class="button button-primary" href="entry.html">Add entry</a>
+      </div>
+    </div>
+
+    <!-- Remaining budget: the main answer of the dashboard -->
+    <section class="hero" id="hero" aria-labelledby="heroLabel">
+      <div class="hero-top">
+        <div>
+          <p class="hero-label" id="heroLabel">Left to spend</p>
+          <p class="hero-figure" id="heroFigure">৳0</p>
+          <p class="hero-detail" id="heroDetail">Loading your budget…</p>
+        </div>
+        <p class="status-pill" id="paceStatus" hidden></p>
+      </div>
+
+      <div class="runway" id="runway">
+        <div class="runway-track" id="runwayTrack" role="img" aria-label="Budget used this month">
+          <div class="runway-fill" id="runwayFill"></div>
+          <div class="runway-today" id="runwayToday" hidden>
+            <span class="runway-today-label" id="runwayTodayLabel">Today</span>
+          </div>
+        </div>
+        <div class="runway-scale">
+          <span id="runwaySpent">Spent ৳0</span>
+          <span id="runwayBudget">Budget ৳0</span>
+        </div>
+      </div>
+      <a class="hero-link" id="heroBudgetLink" href="entry.html#budget" hidden>Set a monthly budget</a>
+    </section>
+
+    <!-- Month totals -->
+    <section class="stat-strip" aria-label="Month totals">
+      <div class="stat">
+        <p class="stat-label">Spent</p>
+        <p class="stat-value" id="statSpent">৳0</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Income</p>
+        <p class="stat-value" id="statIncome">৳0</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Net balance</p>
+        <p class="stat-value" id="statNet">৳0</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label" id="statDailyLabel">Per day until month end</p>
+        <p class="stat-value" id="statDaily">৳0</p>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="categoryTitle">
+        <div class="panel-head">
+          <h2 id="categoryTitle">Where the money went</h2>
+        </div>
+        <ul class="category-bars" id="categoryList"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="recentTitle">
+        <div class="panel-head">
+          <h2 id="recentTitle">Latest entries</h2>
+          <a class="panel-link" href="summary.html">See all entries</a>
+        </div>
+        <ul class="entry-list" id="recentList"></ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer (same on every page) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Entries are saved in this browser with Local Storage. Nothing is sent to a server.</p>
+      <div class="footer-actions">
+        <button type="button" class="link-button" id="loadSampleData">Load sample data</button>
+        <button type="button" class="link-button link-danger" id="clearData">Clear all data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Confirmation dialog, used before deleting or resetting data -->
+  <dialog class="dialog" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <form method="dialog">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p id="confirmMessage"></p>
+      <div class="dialog-actions">
+        <button type="submit" class="button button-ghost" value="cancel">Cancel</button>
+        <button type="submit" class="button button-danger" value="confirm" id="confirmButton">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/budget.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
