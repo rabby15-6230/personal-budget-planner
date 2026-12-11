@@ -1468,3 +1468,297 @@ textarea:focus {
 [hidden] {
   display: none !important;
 }
+
+
+/* 17. Responsive layout
+   Desktop first. Below 900px the two-column grids stack; below 720px the
+   navigation moves to a bottom tab bar and tables turn into stacked rows. */
+@media (max-width: 1040px) {
+  .filter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .field-search {
+    grid-column: span 2;
+  }
+
+  .filter-reset {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid-2,
+  .entry-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stat-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .header-inner {
+    min-height: 60px;
+  }
+
+  /* Navigation becomes a tab bar fixed to the bottom of the screen */
+  .main-nav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--rule);
+    background: var(--surface);
+    box-shadow: 0 -6px 18px rgba(0, 61, 45, 0.07);
+  }
+
+  .nav-link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 56px;
+    padding: 6px 4px;
+    border-radius: 12px;
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+
+  .nav-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .page {
+    padding-top: 22px;
+    padding-bottom: 40px;
+  }
+
+  .page-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .page-head-illustrated {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .page-illustration {
+    width: 92px;
+  }
+
+  .page-actions {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .month-switcher-label {
+    min-width: 8.5em;
+    font-size: 1.0625rem;
+  }
+
+  .hero {
+    padding: 22px 20px 20px;
+    border-radius: 18px;
+  }
+
+  .hero-top {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .status-pill {
+    max-width: none;
+  }
+
+  .runway {
+    margin-top: 36px;
+  }
+
+  .runway-scale {
+    font-size: 0.875rem;
+  }
+
+  .stat {
+    padding: 14px 16px;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .panel {
+    padding: 20px 16px;
+  }
+
+  .field-row,
+  .budget-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .budget-snapshot dd {
+    font-size: 1.1875rem;
+  }
+
+  .filter-panel {
+    padding: 16px 16px 2px;
+  }
+
+  .filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field-search,
+  .filter-reset {
+    grid-column: 1 / -1;
+  }
+
+  /* Ledger table: each row becomes a two-line item */
+  .ledger thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .ledger,
+  .ledger tbody,
+  .ledger tfoot {
+    display: block;
+  }
+
+  .ledger tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 36px;
+    grid-template-areas:
+      "desc amount action"
+      "date category action";
+    align-items: center;
+    gap: 2px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ledger tbody tr:hover {
+    background: none;
+  }
+
+  .ledger tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .ledger tbody td:nth-child(2) {
+    border-left: 0;
+  }
+
+  .ledger .col-desc {
+    grid-area: desc;
+  }
+
+  .ledger .col-date {
+    grid-area: date;
+    font-size: 0.9rem;
+  }
+
+  .ledger .col-category {
+    grid-area: category;
+    justify-self: end;
+  }
+
+  .ledger .col-amount {
+    grid-area: amount;
+  }
+
+  .ledger .col-action {
+    grid-area: action;
+    width: auto;
+  }
+
+  .ledger tfoot tr {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 4px;
+  }
+
+  .ledger tfoot th,
+  .ledger tfoot td {
+    display: block;
+    padding: 10px 0 0;
+  }
+
+  .ledger tfoot td:empty {
+    display: none;
+  }
+
+  .month-bar {
+    grid-template-columns: 70px minmax(0, 1fr) 106px;
+    gap: 10px;
+  }
+
+  .month-bar-label,
+  .month-bar-value {
+    font-size: 0.875rem;
+  }
+
+  .toast {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dialog {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .page-illustration {
+    display: none;
+  }
+
+  .budget-snapshot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Respect the "reduce motion" setting of the operating system */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
