@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 112" width="148" height="112">
+  <title>An empty ledger page</title>
+  <rect x="30" y="8" width="88" height="96" rx="7" fill="#FFFFFF" stroke="#B4C6BA" stroke-width="1.5" transform="rotate(-4 74 56)"/>
+  <g transform="rotate(-4 74 56)">
+    <path d="M38 30 H110 M38 42 H110 M38 54 H110 M38 66 H110 M38 78 H110 M38 90 H110" stroke="#D3E3D9" stroke-width="1"/>
+    <path d="M47 14 V98 M49.5 14 V98" stroke="#E39BA0" stroke-width="1"/>
+  </g>
+  <circle cx="80" cy="58" r="17" fill="#E2EFE7" stroke="#006A4E" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M80 50 V66 M72 58 H88" stroke="#006A4E" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
