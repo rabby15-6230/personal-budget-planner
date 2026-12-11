@@ -112,6 +112,10 @@
           <span><i class="legend-swatch legend-over"></i>Over budget</span>
         </div>
         <ol class="month-bars" id="monthHistory"></ol>
+        <dl class="budget-snapshot history-stats">
+          <div><dt>Average spent per month</dt><dd id="historyAverage">৳0</dd></div>
+          <div><dt>Months over budget</dt><dd id="historyOver">0 of 6</dd></div>
+        </dl>
       </section>
     </div>
 
@@ -135,7 +139,7 @@
           <tbody id="ledgerBody"></tbody>
           <tfoot>
             <tr>
-              <th scope="row" colspan="3">Net total</th>
+              <th scope="row" colspan="3" id="ledgerTotalLabel">Net total</th>
               <td class="num ledger-total" id="ledgerTotal">৳0</td>
               <td></td>
             </tr>
