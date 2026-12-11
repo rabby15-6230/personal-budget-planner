@@ -96,7 +96,7 @@
           <div class="preview" id="entryPreview" aria-live="polite"></div>
 
           <div class="form-actions">
-            <button type="submit" class="button button-primary">Add entry</button>
+            <button type="submit" class="button button-primary" id="submitEntry">Add expense</button>
             <button type="reset" class="button button-ghost">Clear form</button>
           </div>
         </form>
@@ -132,7 +132,8 @@
             <span class="panel-count" id="monthEntriesCount"></span>
           </div>
           <p class="panel-hint">Each expense shows how much of the budget was left after it.</p>
-          <ul class="entry-list entry-list-compact" id="monthEntries"></ul>
+          <ul class="entry-list" id="monthEntries"></ul>
+          <button type="button" class="link-button list-toggle" id="toggleMonthEntries" aria-controls="monthEntries" hidden>Show all entries</button>
         </section>
       </div>
     </div>
