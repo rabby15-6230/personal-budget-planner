@@ -999,6 +999,14 @@ textarea:focus {
   font-weight: 600;
 }
 
+.list-more {
+  font-size: 0.9375rem;
+}
+
+.list-more a {
+  font-weight: 560;
+}
+
 .category-bars {
   display: flex;
   flex-direction: column;
@@ -1577,9 +1585,13 @@ textarea:focus {
     justify-content: space-between;
   }
 
+  .month-switcher {
+    gap: 6px;
+  }
+
   .month-switcher-label {
-    min-width: 8.5em;
-    font-size: 1.0625rem;
+    min-width: 7.4em;
+    font-size: 1rem;
   }
 
   .hero {
