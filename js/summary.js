@@ -255,12 +255,70 @@ function handleLedgerClick(event) {
 }
 
 
+/* ---------- Export to CSV ---------- */
+
+// Downloads the entries that match the filters as a CSV file,
+// which opens in Excel or Google Sheets
+function exportToCsv() {
+  const filters = getFilters();
+  const shownEntries = sortNewestFirst(filterEntries(getEntries(), filters));
+
+  if (shownEntries.length === 0) {
+    showToast('There are no entries to export. Change the filters first.', 'error');
+    return;
+  }
+
+  const header = ['Date', 'Type', 'Description', 'Category', 'Amount (BDT)', 'Note'];
+  const rows = shownEntries.map(function (entry) {
+    return [
+      entry.date,
+      entry.type === 'income' ? 'Income' : 'Expense',
+      entry.description,
+      getCategory(entry.category).name,
+      entry.type === 'income' ? entry.amount : -entry.amount,
+      entry.note
+    ];
+  });
+
+  const csvText = [header].concat(rows).map(function (row) {
+    return row.map(toCsvCell).join(',');
+  }).join('\r\n');
+
+  // The ﻿ mark tells Excel that the file is UTF-8
+  const file = new Blob(['﻿' + csvText], { type: 'text/csv;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'budget-entries-' + (filters.month === 'all' ? 'all-months' : filters.month) + '.csv';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(link.href);
+
+  showToast('Exported ' + shownEntries.length + (shownEntries.length === 1 ? ' entry' : ' entries') + ' to CSV.');
+}
+
+function toCsvCell(value) {
+  let text = String(value);
+  // Text starting with = + - @ could run as a formula in a spreadsheet
+  if (typeof value === 'string' && /^[=+\-@]/.test(text)) {
+    text = "'" + text;
+  }
+  // Cells with commas, quotes or line breaks go inside quotes
+  if (/[",\r\n]/.test(text)) {
+    text = '"' + text.replace(/"/g, '""') + '"';
+  }
+  return text;
+}
+
+
 /* ---------- Start ---------- */
 
 document.addEventListener('DOMContentLoaded', function () {
   setupPage();
   fillFilterOptions();
   renderSummary();
+
+  document.getElementById('exportCsv').addEventListener('click', exportToCsv);
 
   // Filters update the page straight away; search updates while typing
   monthSelect.addEventListener('change', renderSummary);
