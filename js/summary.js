@@ -308,8 +308,9 @@ function exportToCsv() {
 
 function toCsvCell(value) {
   let text = String(value);
-  // Text starting with = + - @ could run as a formula in a spreadsheet
-  if (typeof value === 'string' && /^[=+\-@]/.test(text)) {
+  // Text starting with = + - @, a tab or a carriage return could run as a
+  // formula in a spreadsheet (OWASP "CSV Injection")
+  if (typeof value === 'string' && /^[=+\-@\t\r]/.test(text)) {
     text = "'" + text;
   }
   // Cells with commas, quotes or line breaks go inside quotes
