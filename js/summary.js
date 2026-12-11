@@ -5,7 +5,6 @@
  * and the full list of entries with delete buttons.
  */
 
-const filterForm = document.getElementById('filterForm');
 const monthSelect = document.getElementById('filterMonth');
 const typeSelect = document.getElementById('filterType');
 const categorySelect = document.getElementById('filterCategory');
@@ -56,6 +55,16 @@ function getFilters() {
     category: categorySelect.value,
     search: searchInput.value
   };
+}
+
+
+// "Clear filters" shows every entry of every month
+function clearFilters() {
+  monthSelect.value = 'all';
+  typeSelect.value = 'all';
+  categorySelect.value = 'all';
+  searchInput.value = '';
+  renderSummary();
 }
 
 
@@ -325,20 +334,9 @@ document.addEventListener('DOMContentLoaded', function () {
   typeSelect.addEventListener('change', renderSummary);
   categorySelect.addEventListener('change', renderSummary);
   searchInput.addEventListener('input', renderSummary);
-  filterForm.addEventListener('submit', function (event) {
-    event.preventDefault();
-  });
 
-  // "Clear filters" shows every entry of every month
-  filterForm.addEventListener('reset', function () {
-    setTimeout(function () {
-      monthSelect.value = 'all';
-      renderSummary();
-    }, 0);
-  });
-  document.getElementById('emptyClearFilters').addEventListener('click', function () {
-    filterForm.reset();
-  });
+  document.getElementById('clearFilters').addEventListener('click', clearFilters);
+  document.getElementById('emptyClearFilters').addEventListener('click', clearFilters);
 
   document.getElementById('ledgerBody').addEventListener('click', handleLedgerClick);
 });

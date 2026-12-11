@@ -47,7 +47,7 @@
 
     <!-- Feature: filter and search -->
     <section class="panel filter-panel" aria-label="Filters">
-      <form id="filterForm" class="filter-grid" role="search">
+      <div id="filters" class="filter-grid" role="search">
         <div class="field">
           <label class="field-label" for="filterMonth">Month</label>
           <select id="filterMonth" name="month"></select>
@@ -68,8 +68,8 @@
           <label class="field-label" for="searchText">Search</label>
           <input type="search" id="searchText" name="search" placeholder="Description or note" autocomplete="off">
         </div>
-        <button type="reset" class="button button-ghost filter-reset">Clear filters</button>
-      </form>
+        <button type="button" class="button button-ghost filter-reset" id="clearFilters">Clear filters</button>
+      </div>
     </section>
 
     <!-- Totals of the filtered entries -->
