@@ -1653,13 +1653,26 @@ textarea:focus {
     padding: 16px 16px 2px;
   }
 
+  /* Filters: month and type side by side, the rest full width */
   .filter-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
   }
 
+  .field-category,
   .field-search,
   .filter-reset {
     grid-column: 1 / -1;
+  }
+
+  .filter-reset {
+    justify-self: start;
+  }
+
+  .filter-grid select {
+    padding-left: 12px;
+    padding-right: 34px;
+    background-position: right 10px center;
   }
 
   /* Ledger table: each row becomes a two-line item */
