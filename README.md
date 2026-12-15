@@ -135,7 +135,10 @@ Local Storage holds two keys, each saved as JSON text.
   <img src="docs/screenshots/entry-mobile.png" alt="Budget Entry on a phone" width="250">
   <img src="docs/screenshots/summary-mobile.png" alt="Summary on a phone" width="250">
 </p>
-
+## Acknowledgments & References
+- [W3Schools](https://www.w3schools.com) - HTML, CSS, and JavaScript tutorials
+- [Google Fonts](https://fonts.google.com) - fonts used in the project
+- [YouTube](https://www.youtube.com) - tutorial videos
 ## Course
 
 Software Project III
